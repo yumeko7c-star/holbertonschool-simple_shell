@@ -2,16 +2,22 @@
 
 /**
  * execute - run a command in a child process
- * @command: full path of the program
+ * @command: the command line, with its arguments
  * @name: name of the shell, used in error messages
  */
 void execute(char *command, char *name)
 {
 	pid_t pid;
-	char *args[2];
+	char *args[64];
+	int i = 0;
 
-	args[0] = command;
-	args[1] = NULL;
+	args[0] = strtok(command, " \t");
+	while (args[i] != NULL && i < 63)
+	{
+		i++;
+		args[i] = strtok(NULL, " \t");
+	}
+	args[63] = NULL;
 	pid = fork();
 	if (pid == -1)
 	{
@@ -20,7 +26,7 @@ void execute(char *command, char *name)
 	}
 	if (pid == 0)
 	{
-		execve(command, args, environ);
+		execve(args[0], args, environ);
 		perror(name);
 		_exit(127);
 	}
