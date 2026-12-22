@@ -1,15 +1,37 @@
 #include "shell.h"
 
 /**
- * main - display a prompt and read lines until end of file
+ * trim - remove spaces around a command
+ * @str: the line to clean
+ *
+ * Return: pointer to the first character of the command.
+ */
+static char *trim(char *str)
+{
+	char *end;
+
+	while (*str == ' ' || *str == '\t')
+		str++;
+	end = str + strlen(str);
+	while (end > str && strchr(" \t\n", end[-1]))
+		end--;
+	*end = '\0';
+	return (str);
+}
+
+/**
+ * main - run a simple shell
+ * @argc: number of arguments
+ * @argv: array of arguments
  *
  * Return: Always 0.
  */
-int main(void)
+int main(int argc, char **argv)
 {
-	char *line = NULL;
+	char *line = NULL, *command;
 	size_t size = 0;
 
+	(void)argc;
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
@@ -19,7 +41,12 @@ int main(void)
 		}
 		if (getline(&line, &size, stdin) == -1)
 			break;
+		command = trim(line);
+		if (*command != '\0')
+			execute(command, argv[0]);
 	}
+	if (isatty(STDIN_FILENO))
+		printf("\n");
 	free(line);
 	return (0);
 }
