@@ -1,0 +1,15 @@
+.TH SIMPLE_SHELL 1 "December 2026" "1.0" "Simple Shell Manual"
+.SH NAME
+simple_shell \- a simple UNIX command line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B simple_shell
+reads commands from standard input and executes them.
+It works in interactive and non-interactive modes.
+.SH EXAMPLES
+.nf
+($) /bin/ls
+.fi
+.SH AUTHORS
+See the AUTHORS file.
