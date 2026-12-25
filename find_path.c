@@ -19,6 +19,24 @@ static char *get_path_env(void)
 }
 
 /**
+ * is_executable - checks if a path exists, is not a directory, and is exec
+ * @path: full path to check
+ *
+ * Return: 1 if executable, 0 otherwise
+ */
+static int is_executable(char *path)
+{
+	struct stat st;
+
+	if (stat(path, &st) == 0 && !S_ISDIR(st.st_mode))
+	{
+		if (access(path, X_OK) == 0)
+			return (1);
+	}
+	return (0);
+}
+
+/**
  * search_in_path - searches for a command inside PATH directories
  * @path_copy: duplicated PATH string
  * @cmd: the command name
@@ -28,7 +46,6 @@ static char *get_path_env(void)
 static char *search_in_path(char *path_copy, char *cmd)
 {
 	char *dir, *full_path;
-	struct stat st;
 	size_t len;
 
 	dir = strtok(path_copy, ":");
@@ -39,7 +56,7 @@ static char *search_in_path(char *path_copy, char *cmd)
 		if (full_path == NULL)
 			return (NULL);
 		sprintf(full_path, "%s/%s", dir, cmd);
-		if (stat(full_path, &st) == 0)
+		if (is_executable(full_path))
 			return (full_path);
 		free(full_path);
 		dir = strtok(NULL, ":");
@@ -56,12 +73,11 @@ static char *search_in_path(char *path_copy, char *cmd)
 char *find_command(char *cmd)
 {
 	char *path_env, *path_copy, *result;
-	struct stat st;
 
 	if (cmd == NULL || cmd[0] == '\0')
 		return (NULL);
 	if (strchr(cmd, '/') != NULL)
-		return (stat(cmd, &st) == 0 ? strdup(cmd) : NULL);
+		return (is_executable(cmd) ? strdup(cmd) : NULL);
 	path_env = get_path_env();
 	if (path_env == NULL || path_env[0] == '\0')
 		return (NULL);
