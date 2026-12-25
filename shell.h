@@ -7,9 +7,12 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <sys/stat.h>
 
 extern char **environ;
 
 void execute(char *command, char *name);
+char *find_command(char *cmd);
 
 #endif /* SHELL_H */
+
