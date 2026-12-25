@@ -45,6 +45,8 @@ int main(int argc, char **argv)
 			break;
 		count++;
 		command = trim(line);
+		if (strcmp(command, "exit") == 0)
+			break;
 		if (*command != '\0')
 			status = execute(command, argv[0], count);
 	}
