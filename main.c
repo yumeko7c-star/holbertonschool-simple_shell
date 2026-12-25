@@ -20,6 +20,25 @@ static char *trim(char *str)
 }
 
 /**
+ * print_env - prints the current environment variables
+ *
+ * Return: Always 0.
+ */
+static int print_env(void)
+{
+	int i = 0;
+
+	if (environ == NULL)
+		return (0);
+	while (environ[i] != NULL)
+	{
+		printf("%s\n", environ[i]);
+		i++;
+	}
+	return (0);
+}
+
+/**
  * main - run a simple shell
  * @argc: number of arguments
  * @argv: array of arguments
@@ -47,7 +66,9 @@ int main(int argc, char **argv)
 		command = trim(line);
 		if (strcmp(command, "exit") == 0)
 			break;
-		if (*command != '\0')
+		else if (strcmp(command, "env") == 0)
+			status = print_env();
+		else if (*command != '\0')
 			status = execute(command, argv[0], count);
 	}
 	if (isatty(STDIN_FILENO))
