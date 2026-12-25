@@ -30,6 +30,8 @@ int main(int argc, char **argv)
 {
 	char *line = NULL, *command;
 	size_t size = 0;
+	unsigned int count = 0;
+	int status = 0;
 
 	(void)argc;
 	while (1)
@@ -41,12 +43,13 @@ int main(int argc, char **argv)
 		}
 		if (getline(&line, &size, stdin) == -1)
 			break;
+		count++;
 		command = trim(line);
 		if (*command != '\0')
-			execute(command, argv[0]);
+			status = execute(command, argv[0], count);
 	}
 	if (isatty(STDIN_FILENO))
 		printf("\n");
 	free(line);
-	return (0);
+	return (status);
 }

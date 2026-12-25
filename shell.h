@@ -11,7 +11,7 @@
 
 extern char **environ;
 
-void execute(char *command, char *name);
+int execute(char *command, char *name, unsigned int count);
 char *find_command(char *cmd);
 
 #endif /* SHELL_H */
