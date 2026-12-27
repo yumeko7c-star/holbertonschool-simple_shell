@@ -1,5 +1,26 @@
 #include "shell.h"
 
+static char *env_allocs[1024];
+static int env_alloc_count;
+static char **custom_environ;
+
+/**
+ * free_env_mem - frees all memory allocated by _setenv
+ */
+void free_env_mem(void)
+{
+	int i;
+
+	for (i = 0; i < env_alloc_count; i++)
+		free(env_allocs[i]);
+	env_alloc_count = 0;
+	if (custom_environ != NULL)
+	{
+		free(custom_environ);
+		custom_environ = NULL;
+	}
+}
+
 /**
  * _strncmp - compares up to n characters of two strings
  * @s1: first string
@@ -43,6 +64,8 @@ int _setenv(const char *name, const char *value)
 	if (!new_var)
 		return (-1);
 	sprintf(new_var, "%s=%s", name, value);
+	if (env_alloc_count < 1024)
+		env_allocs[env_alloc_count++] = new_var;
 	while (environ && environ[count])
 	{
 		if (_strncmp(environ[count], name, name_len) == 0 &&
@@ -55,14 +78,13 @@ int _setenv(const char *name, const char *value)
 	}
 	new_env = malloc(sizeof(char *) * (count + 2));
 	if (!new_env)
-	{
-		free(new_var);
 		return (-1);
-	}
 	for (i = 0; i < count; i++)
 		new_env[i] = environ[i];
 	new_env[count] = new_var;
 	new_env[count + 1] = NULL;
+	free(custom_environ);
+	custom_environ = new_env;
 	environ = new_env;
 	return (0);
 }

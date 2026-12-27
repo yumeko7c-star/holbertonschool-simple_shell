@@ -22,5 +22,6 @@ char *_strtok(char *str, const char *delim);
 int _setenv(const char *name, const char *value);
 int _unsetenv(const char *name);
 int handle_env_cmd(char *cmd);
+void free_env_mem(void);
 
 #endif /* SHELL_H */

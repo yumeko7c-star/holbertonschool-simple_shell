@@ -119,5 +119,6 @@ int main(int argc, char **argv)
 	if (isatty(STDIN_FILENO))
 		printf("\n");
 	free(line);
+	free_env_mem();
 	return (status);
 }
