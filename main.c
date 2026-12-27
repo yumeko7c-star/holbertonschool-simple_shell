@@ -111,6 +111,8 @@ int main(int argc, char **argv)
 			continue;
 		else if (_strcmp(command, "env") == 0)
 			status = print_env();
+		else if (handle_env_cmd(command) == 0)
+			status = 0;
 		else if (*command != '\0')
 			status = execute(command, argv[0], count);
 	}

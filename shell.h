@@ -19,5 +19,8 @@ int _strcmp(const char *s1, const char *s2);
 char *_strchr(const char *s, int c);
 char *_strdup(const char *s);
 char *_strtok(char *str, const char *delim);
+int _setenv(const char *name, const char *value);
+int _unsetenv(const char *name);
+int handle_env_cmd(char *cmd);
 
 #endif /* SHELL_H */
