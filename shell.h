@@ -14,5 +14,9 @@ extern char **environ;
 int execute(char *command, char *name, unsigned int count);
 char *find_command(char *cmd);
 ssize_t _getline(char **lineptr, size_t *n);
+size_t _strlen(const char *s);
+int _strcmp(const char *s1, const char *s2);
+char *_strchr(const char *s, int c);
+char *_strdup(const char *s);
 
 #endif /* SHELL_H */

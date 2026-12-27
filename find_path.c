@@ -51,7 +51,7 @@ static char *search_in_path(char *path_copy, char *cmd)
 	dir = strtok(path_copy, ":");
 	while (dir != NULL)
 	{
-		len = strlen(dir) + strlen(cmd) + 2;
+		len = _strlen(dir) + _strlen(cmd) + 2;
 		full_path = malloc(len);
 		if (full_path == NULL)
 			return (NULL);
@@ -76,12 +76,12 @@ char *find_command(char *cmd)
 
 	if (cmd == NULL || cmd[0] == '\0')
 		return (NULL);
-	if (strchr(cmd, '/') != NULL)
-		return (is_executable(cmd) ? strdup(cmd) : NULL);
+	if (_strchr(cmd, '/') != NULL)
+		return (is_executable(cmd) ? _strdup(cmd) : NULL);
 	path_env = get_path_env();
 	if (path_env == NULL || path_env[0] == '\0')
 		return (NULL);
-	path_copy = strdup(path_env);
+	path_copy = _strdup(path_env);
 	if (path_copy == NULL)
 		return (NULL);
 	result = search_in_path(path_copy, cmd);

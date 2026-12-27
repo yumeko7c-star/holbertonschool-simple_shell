@@ -12,8 +12,8 @@ static char *trim(char *str)
 
 	while (*str == ' ' || *str == '\t')
 		str++;
-	end = str + strlen(str);
-	while (end > str && strchr(" \t\n", end[-1]))
+	end = str + _strlen(str);
+	while (end > str && _strchr(" \t\n", end[-1]))
 		end--;
 	*end = '\0';
 	return (str);
@@ -64,9 +64,9 @@ int main(int argc, char **argv)
 			break;
 		count++;
 		command = trim(line);
-		if (strcmp(command, "exit") == 0)
+		if (_strcmp(command, "exit") == 0)
 			break;
-		else if (strcmp(command, "env") == 0)
+		else if (_strcmp(command, "env") == 0)
 			status = print_env();
 		else if (*command != '\0')
 			status = execute(command, argv[0], count);
