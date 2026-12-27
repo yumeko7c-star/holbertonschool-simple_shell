@@ -13,6 +13,6 @@ extern char **environ;
 
 int execute(char *command, char *name, unsigned int count);
 char *find_command(char *cmd);
+ssize_t _getline(char **lineptr, size_t *n);
 
 #endif /* SHELL_H */
-

@@ -60,7 +60,7 @@ int main(int argc, char **argv)
 			printf("($) ");
 			fflush(stdout);
 		}
-		if (getline(&line, &size, stdin) == -1)
+		if (_getline(&line, &size) == -1)
 			break;
 		count++;
 		command = trim(line);
