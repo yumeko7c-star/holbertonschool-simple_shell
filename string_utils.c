@@ -75,3 +75,41 @@ char *_strdup(const char *s)
 		dup[i] = s[i];
 	return (dup);
 }
+
+/**
+ * _strtok - splits a string into tokens using specified delimiters
+ * @str: string to tokenize on first call, NULL on subsequent calls
+ * @delim: string containing delimiter characters
+ *
+ * Return: pointer to the next token, or NULL if no more tokens
+ */
+char *_strtok(char *str, const char *delim)
+{
+	static char *next;
+	char *start;
+
+	if (str != NULL)
+		next = str;
+	if (next == NULL || delim == NULL)
+		return (NULL);
+	while (*next != '\0' && _strchr(delim, *next) != NULL)
+		next++;
+	if (*next == '\0')
+	{
+		next = NULL;
+		return (NULL);
+	}
+	start = next;
+	while (*next != '\0' && _strchr(delim, *next) == NULL)
+		next++;
+	if (*next != '\0')
+	{
+		*next = '\0';
+		next++;
+	}
+	else
+	{
+		next = NULL;
+	}
+	return (start);
+}

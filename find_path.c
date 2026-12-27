@@ -48,7 +48,7 @@ static char *search_in_path(char *path_copy, char *cmd)
 	char *dir, *full_path;
 	size_t len;
 
-	dir = strtok(path_copy, ":");
+	dir = _strtok(path_copy, ":");
 	while (dir != NULL)
 	{
 		len = _strlen(dir) + _strlen(cmd) + 2;
@@ -59,7 +59,7 @@ static char *search_in_path(char *path_copy, char *cmd)
 		if (is_executable(full_path))
 			return (full_path);
 		free(full_path);
-		dir = strtok(NULL, ":");
+		dir = _strtok(NULL, ":");
 	}
 	return (NULL);
 }

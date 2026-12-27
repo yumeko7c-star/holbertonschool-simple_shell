@@ -15,13 +15,13 @@ int execute(char *command, char *name, unsigned int count)
 	char *full_path;
 	int i = 0, status = 0;
 
-	args[0] = strtok(command, " \t");
+	args[0] = _strtok(command, " \t");
 	if (args[0] == NULL)
 		return (0);
 	while (args[i] != NULL && i < 63)
 	{
 		i++;
-		args[i] = strtok(NULL, " \t");
+		args[i] = _strtok(NULL, " \t");
 	}
 	args[63] = NULL;
 	full_path = find_command(args[0]);
