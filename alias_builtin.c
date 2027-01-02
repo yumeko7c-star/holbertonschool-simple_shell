@@ -47,6 +47,8 @@ static void set_alias(char *name, char *value)
 			cur->value = val_copy;
 			return;
 		}
+		if (cur->next == NULL)
+			break;
 		cur = cur->next;
 	}
 	new_node = malloc(sizeof(alias_t));
@@ -57,8 +59,11 @@ static void set_alias(char *name, char *value)
 	}
 	new_node->name = _strdup(name);
 	new_node->value = val_copy;
-	new_node->next = aliases;
-	aliases = new_node;
+	new_node->next = NULL;
+	if (cur == NULL)
+		aliases = new_node;
+	else
+		cur->next = new_node;
 }
 
 /**
