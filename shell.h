@@ -12,6 +12,7 @@
 extern char **environ;
 
 int execute(char *command, char *name, unsigned int count);
+int handle_cd(char *cmd, char *name, unsigned int count, int *status);
 char *find_command(char *cmd);
 ssize_t _getline(char **lineptr, size_t *n);
 size_t _strlen(const char *s);

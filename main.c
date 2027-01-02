@@ -113,6 +113,8 @@ int main(int argc, char **argv)
 			status = print_env();
 		else if (handle_env_cmd(command) == 0)
 			status = 0;
+		else if (handle_cd(command, argv[0], count, &status) == 0)
+			continue;
 		else if (*command != '\0')
 			status = execute(command, argv[0], count);
 	}
