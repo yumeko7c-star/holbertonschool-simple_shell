@@ -118,5 +118,6 @@ int main(int argc, char **argv)
 		write(STDOUT_FILENO, "\n", 1);
 	free(line);
 	free_env_mem();
+	free_aliases();
 	return (status);
 }
