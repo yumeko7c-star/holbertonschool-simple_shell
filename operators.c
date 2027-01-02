@@ -57,8 +57,14 @@ static int run_single_cmd(char *cmd, char *name, unsigned int count,
 		*status = 0;
 	else if (handle_cd(cmd, name, count, status) == 0)
 		return (0);
+	else if (handle_alias(cmd, status) == 0)
+		return (0);
 	else if (*cmd != '\0')
+	{
+		if (get_alias(cmd) != NULL)
+			cmd = get_alias(cmd);
 		*status = execute(cmd, name, count);
+	}
 	return (0);
 }
 

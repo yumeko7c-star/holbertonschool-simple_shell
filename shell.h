@@ -29,4 +29,21 @@ int print_env(void);
 int handle_exit(char *cmd, char *name, unsigned int count, int *status);
 int run_line(char *line, char *name, unsigned int count, int *status);
 
+/**
+ * struct alias_s - linked list node for shell aliases
+ * @name: alias name
+ * @value: alias value
+ * @next: pointer to next alias node
+ */
+typedef struct alias_s
+{
+	char *name;
+	char *value;
+	struct alias_s *next;
+} alias_t;
+
+void free_aliases(void);
+char *get_alias(char *name);
+int handle_alias(char *cmd, int *status);
+
 #endif /* SHELL_H */
