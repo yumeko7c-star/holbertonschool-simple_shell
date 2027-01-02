@@ -102,8 +102,14 @@ int main(int argc, char **argv)
 	unsigned int count = 0;
 	int status = 0;
 
-	(void)argc;
 	signal(SIGINT, handle_sigint);
+	if (argc > 1)
+	{
+		status = run_file(argv[1], argv[0]);
+		free_env_mem();
+		free_aliases();
+		return (status);
+	}
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))

@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <fcntl.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -46,5 +47,6 @@ void free_aliases(void);
 char *get_alias(char *name);
 int handle_alias(char *cmd, int *status);
 char *expand_vars(char *cmd, int status);
+int run_file(char *filename, char *prog_name);
 
 #endif /* SHELL_H */
