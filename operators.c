@@ -44,7 +44,7 @@ static char *find_next_op(char *str, int *op)
 static int run_single_cmd(char *cmd, char *name, unsigned int count,
 			  int *status)
 {
-	int exit_res;
+	int exit_res, limit = 0;
 
 	exit_res = handle_exit(cmd, name, count, status);
 	if (exit_res == 1)
@@ -61,8 +61,11 @@ static int run_single_cmd(char *cmd, char *name, unsigned int count,
 		return (0);
 	else if (*cmd != '\0')
 	{
-		if (get_alias(cmd) != NULL)
+		while (get_alias(cmd) != NULL && limit < 20)
+		{
 			cmd = get_alias(cmd);
+			limit++;
+		}
 		*status = execute(cmd, name, count);
 	}
 	return (0);
