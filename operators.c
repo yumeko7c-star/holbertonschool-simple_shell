@@ -77,6 +77,28 @@ static int run_single_cmd(char *cmd, char *name, unsigned int count,
 }
 
 /**
+ * strip_comments - truncates a line at the start of a shell comment (#)
+ * @line: input line to process
+ */
+static void strip_comments(char *line)
+{
+	int i = 0;
+
+	if (line == NULL)
+		return;
+	while (line[i] != '\0')
+	{
+		if (line[i] == '#' &&
+		    (i == 0 || line[i - 1] == ' ' || line[i - 1] == '\t'))
+		{
+			line[i] = '\0';
+			break;
+		}
+		i++;
+	}
+}
+
+/**
  * run_line - splits a line by ;, &&, || and executes commands logically
  * @line: full input line
  * @name: shell program name (argv[0])
@@ -89,6 +111,7 @@ int run_line(char *line, char *name, unsigned int count, int *status)
 {
 	char *cur = line, *pos, *cmd;
 	int op = 0, prev_op = 0;
+	strip_comments(line);
 
 	while (cur != NULL)
 	{
