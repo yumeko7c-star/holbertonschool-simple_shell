@@ -44,31 +44,36 @@ static char *find_next_op(char *str, int *op)
 static int run_single_cmd(char *cmd, char *name, unsigned int count,
 			  int *status)
 {
-	int exit_res, limit = 0;
+	int exit_res, limit = 0, ret = 0;
+	char *exp = expand_vars(cmd, *status);
 
+	if (exp != NULL)
+		cmd = exp;
 	exit_res = handle_exit(cmd, name, count, status);
 	if (exit_res == 1)
-		return (1);
-	if (exit_res == 0)
-		return (0);
-	if (_strcmp(cmd, "env") == 0)
-		*status = print_env();
-	else if (handle_env_cmd(cmd) == 0)
-		*status = 0;
-	else if (handle_cd(cmd, name, count, status) == 0)
-		return (0);
-	else if (handle_alias(cmd, status) == 0)
-		return (0);
-	else if (*cmd != '\0')
+		ret = 1;
+	else if (exit_res != 0)
 	{
-		while (get_alias(cmd) != NULL && limit < 20)
+		if (_strcmp(cmd, "env") == 0)
+			*status = print_env();
+		else if (handle_env_cmd(cmd) == 0)
+			*status = 0;
+		else if (handle_cd(cmd, name, count, status) == 0)
+			;
+		else if (handle_alias(cmd, status) == 0)
+			;
+		else if (*cmd != '\0')
 		{
-			cmd = get_alias(cmd);
-			limit++;
+			while (get_alias(cmd) != NULL && limit < 20)
+			{
+				cmd = get_alias(cmd);
+				limit++;
+			}
+			*status = execute(cmd, name, count);
 		}
-		*status = execute(cmd, name, count);
 	}
-	return (0);
+	free(exp);
+	return (ret);
 }
 
 /**

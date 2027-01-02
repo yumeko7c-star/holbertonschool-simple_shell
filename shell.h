@@ -45,5 +45,6 @@ typedef struct alias_s
 void free_aliases(void);
 char *get_alias(char *name);
 int handle_alias(char *cmd, int *status);
+char *expand_vars(char *cmd, int status);
 
 #endif /* SHELL_H */
