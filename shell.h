@@ -24,5 +24,9 @@ int _setenv(const char *name, const char *value);
 int _unsetenv(const char *name);
 int handle_env_cmd(char *cmd);
 void free_env_mem(void);
+char *trim(char *str);
+int print_env(void);
+int handle_exit(char *cmd, char *name, unsigned int count, int *status);
+int run_line(char *line, char *name, unsigned int count, int *status);
 
 #endif /* SHELL_H */

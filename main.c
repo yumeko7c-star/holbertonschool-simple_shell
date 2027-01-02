@@ -6,7 +6,7 @@
  *
  * Return: pointer to the trimmed string
  */
-static char *trim(char *str)
+char *trim(char *str)
 {
 	char *end;
 
@@ -26,7 +26,7 @@ static char *trim(char *str)
  *
  * Return: Always 0.
  */
-static int print_env(void)
+int print_env(void)
 {
 	int i = 0;
 
@@ -49,7 +49,7 @@ static int print_env(void)
  *
  * Return: 1 to exit, 0 to continue (illegal number), -1 if not exit command
  */
-static int handle_exit(char *cmd, char *name, unsigned int count, int *status)
+int handle_exit(char *cmd, char *name, unsigned int count, int *status)
 {
 	char *arg;
 	int i = 0, val = 0;
@@ -97,40 +97,22 @@ static void handle_sigint(int sig)
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *cur, *sep, *command;
+	char *line = NULL;
 	size_t size = 0;
 	unsigned int count = 0;
-	int status = 0, exit_res, should_exit = 0;
+	int status = 0;
 
 	(void)argc;
 	signal(SIGINT, handle_sigint);
-	while (!should_exit)
+	while (1)
 	{
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "($) ", 4);
 		if (_getline(&line, &size) == -1)
 			break;
 		count++;
-		for (cur = line; cur != NULL && !should_exit;
-		     cur = (sep != NULL) ? sep + 1 : NULL)
-		{
-			sep = _strchr(cur, ';');
-			if (sep != NULL)
-				*sep = '\0';
-			command = trim(cur);
-			exit_res = handle_exit(command, argv[0], count, &status);
-			if (exit_res == 1)
-				should_exit = 1;
-			else if (exit_res != 0 && _strcmp(command, "env") == 0)
-				status = print_env();
-			else if (exit_res != 0 && handle_env_cmd(command) == 0)
-				status = 0;
-			else if (exit_res != 0 &&
-				 handle_cd(command, argv[0], count, &status) == 0)
-				;
-			else if (exit_res != 0 && *command != '\0')
-				status = execute(command, argv[0], count);
-		}
+		if (run_line(line, argv[0], count, &status) == 1)
+			break;
 	}
 	if (isatty(STDIN_FILENO))
 		write(STDOUT_FILENO, "\n", 1);
